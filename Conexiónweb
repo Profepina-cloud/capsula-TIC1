@@ -1,0 +1,184 @@
+import React, { useState } from 'react';
+import { Wifi, Smartphone, ShieldCheck, HelpCircle, ChevronRight, Share2, Info, CheckCircle2, AlertTriangle } from 'lucide-react';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('wifi');
+
+  const Step = ({ number, title, description, icon: Icon }) => (
+    <div className="flex gap-4 p-4 bg-white rounded-xl shadow-sm border border-slate-100 mb-4 transition-all hover:shadow-md">
+      <div className="flex-shrink-0 w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+        {number}
+      </div>
+      <div className="flex-grow">
+        <div className="flex items-center gap-2 mb-1">
+          {Icon && <Icon size={18} className="text-blue-600" />}
+          <h3 className="font-bold text-slate-800">{title}</h3>
+        </div>
+        <p className="text-slate-600 text-sm leading-relaxed">{description}</p>
+      </div>
+    </div>
+  );
+
+  const renderWifiContent = () => (
+    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <div className="bg-blue-50 p-6 rounded-2xl mb-6 border border-blue-100">
+        <h2 className="text-2xl font-bold text-blue-900 mb-2">Conexión a Red Wi-Fi</h2>
+        <p className="text-blue-800 opacity-90">Siga estos pasos para conectar su computadora o tableta a la red del centro educativo.</p>
+      </div>
+      
+      <Step 
+        number="1" 
+        title="Active el Receptor" 
+        description="Busque el ícono de ondas en la barra de tareas (esquina inferior derecha en Windows) o en la barra superior (macOS/Android)."
+        icon={Wifi}
+      />
+      <Step 
+        number="2" 
+        title="Seleccione la Red" 
+        description="Haga clic en el nombre de la red del centro (SSID). Asegúrese de que la señal tenga al menos 2 o 3 barras para estabilidad."
+        icon={ChevronRight}
+      />
+      <Step 
+        number="3" 
+        title="Autenticación" 
+        description="Ingrese la contraseña. Recuerde que las mayúsculas y minúsculas importan. Marque 'Conectar automáticamente'."
+        icon={ShieldCheck}
+      />
+      
+      <div className="mt-8 p-4 bg-amber-50 border-l-4 border-amber-400 rounded-r-lg">
+        <div className="flex gap-3">
+          <HelpCircle className="text-amber-600 flex-shrink-0" />
+          <div>
+            <p className="font-bold text-amber-900">¿No aparece la red?</p>
+            <p className="text-sm text-amber-800">Desactive y vuelva a activar el Wi-Fi de su dispositivo. Si persiste, acerque el equipo al router o punto de acceso.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const renderHotspotContent = () => (
+    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <div className="bg-emerald-50 p-6 rounded-2xl mb-6 border border-emerald-100">
+        <h2 className="text-2xl font-bold text-emerald-900 mb-2">Zona Wi-Fi Portátil</h2>
+        <p className="text-emerald-800 opacity-90">Convierta su teléfono en un router para dar internet a su laptop cuando no hay Wi-Fi disponible.</p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div className="flex items-center gap-2 mb-4 text-emerald-700">
+            <Smartphone size={24} />
+            <h3 className="font-bold text-lg">En Android</h3>
+          </div>
+          <ul className="space-y-3 text-sm text-slate-700">
+            <li className="flex gap-2">
+              <span className="text-emerald-600 font-bold">1.</span> Ajustes {'>'} Redes e Internet
+            </li>
+            <li className="flex gap-2">
+              <span className="text-emerald-600 font-bold">2.</span> Zona Wi-Fi / Compartir conexión
+            </li>
+            <li className="flex gap-2">
+              <span className="text-emerald-600 font-bold">3.</span> Active 'Punto de acceso Wi-Fi'
+            </li>
+            <li className="flex gap-2">
+              <span className="text-emerald-600 font-bold">4.</span> Configure nombre y contraseña
+            </li>
+          </ul>
+        </div>
+
+        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div className="flex items-center gap-2 mb-4 text-blue-700">
+            <Smartphone size={24} />
+            <h3 className="font-bold text-lg">En iPhone (iOS)</h3>
+          </div>
+          <ul className="space-y-3 text-sm text-slate-700">
+            <li className="flex gap-2">
+              <span className="text-blue-600 font-bold">1.</span> Configuración {'>'} Datos celulares
+            </li>
+            <li className="flex gap-2">
+              <span className="text-blue-600 font-bold">2.</span> Compartir Internet
+            </li>
+            <li className="flex gap-2">
+              <span className="text-blue-600 font-bold">3.</span> Active 'Permitir a otros conectarse'
+            </li>
+            <li className="flex gap-2">
+              <span className="text-blue-600 font-bold">4.</span> Establezca una contraseña Wi-Fi
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="bg-slate-800 text-white p-6 rounded-2xl">
+        <div className="flex items-center gap-3 mb-4">
+          <AlertTriangle className="text-amber-400" />
+          <h3 className="font-bold text-lg">Advertencia de Consumo</h3>
+        </div>
+        <p className="text-slate-300 text-sm mb-0 italic">
+          "Compartir internet consume rápidamente la batería y los datos de su plan móvil. Use esta opción principalmente para tareas breves como enviar correos o descargar documentos ligeros."
+        </p>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-slate-50 p-4 md:p-8 font-sans">
+      <div className="max-w-4xl mx-auto">
+        {/* Header - Canva Style */}
+        <header className="bg-gradient-to-r from-blue-700 to-indigo-800 rounded-3xl p-8 mb-8 text-white shadow-xl relative overflow-hidden">
+          <div className="relative z-10">
+            <div className="inline-block px-3 py-1 bg-blue-500/30 rounded-full text-xs font-bold uppercase tracking-wider mb-4 border border-white/20">
+              Cápsula Tecnológica #1
+            </div>
+            <h1 className="text-3xl md:text-5xl font-black mb-4">Conexión a Internet y Configuración</h1>
+            <p className="text-blue-100 max-w-xl text-lg font-light leading-relaxed">
+              Herramientas esenciales para que el docente del segundo ciclo de primaria domine su entorno digital desde la base.
+            </p>
+          </div>
+          {/* Abstract decoration */}
+          <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+          <div className="absolute bottom-0 left-0 w-32 h-32 bg-blue-400/20 rounded-full -ml-10 -mb-10 blur-2xl"></div>
+        </header>
+
+        {/* Navigation Tabs */}
+        <nav className="flex gap-2 mb-8 bg-white p-2 rounded-2xl shadow-sm border border-slate-200">
+          <button 
+            onClick={() => setActiveTab('wifi')}
+            className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold transition-all ${activeTab === 'wifi' ? 'bg-blue-600 text-white shadow-lg' : 'text-slate-500 hover:bg-slate-100'}`}
+          >
+            <Wifi size={20} />
+            Wi-Fi
+          </button>
+          <button 
+            onClick={() => setActiveTab('hotspot')}
+            className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold transition-all ${activeTab === 'hotspot' ? 'bg-emerald-600 text-white shadow-lg' : 'text-slate-500 hover:bg-slate-100'}`}
+          >
+            <Share2 size={20} />
+            Compartir Datos
+          </button>
+        </nav>
+
+        {/* Dynamic Content */}
+        <main className="bg-white/50 backdrop-blur-sm rounded-3xl p-2 md:p-4">
+          {activeTab === 'wifi' ? renderWifiContent() : renderHotspotContent()}
+        </main>
+
+        {/* Footer Info */}
+        <footer className="mt-12 text-center border-t border-slate-200 pt-8 pb-12">
+          <div className="flex justify-center gap-6 mb-4">
+            <div className="flex items-center gap-2 text-slate-400 text-sm">
+              <CheckCircle2 size={16} /> Contenido Verificado
+            </div>
+            <div className="flex items-center gap-2 text-slate-400 text-sm">
+              <Info size={16} /> Nivel Primario 2do Ciclo
+            </div>
+          </div>
+          <p className="text-slate-400 text-xs italic">
+            Seminario de Competencias Digitales Docentes - "Hacia una pedagogía transformada por la tecnología".
+          </p>
+        </footer>
+      </div>
+    </div>
+  );
+};
+
+export default App;
